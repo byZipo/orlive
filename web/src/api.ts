@@ -71,6 +71,8 @@ export const api = {
     request<{ recordingUrl: string }>("POST", `/sessions/${id}/recording`, blob),
   createInvite: (id: number) =>
     request<{ token: string; url: string; expiresAt: string }>("POST", `/sessions/${id}/invites`),
+  shareReplay: (id: number) => request<{ url: string }>("POST", `/sessions/${id}/share`),
+  sharedReplay: (shareToken: string) => request<Session>("GET", `/shared/${shareToken}`, undefined, null),
   redeemInvite: (token: string, name: string) =>
     request<{ token: string; user: User; sessionId: number }>("POST", "/invites/redeem", { token, name }, null),
 };
