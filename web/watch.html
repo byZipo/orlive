@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ORLive - Watch</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">OR<span>Live</span></div>
+      <div class="meta">Live viewer</div>
+    </header>
+
+    <main>
+      <form id="join" class="card" hidden style="max-width: 420px">
+        <h2>Join the live session</h2>
+        <input name="name" placeholder="Your name and hospital" required />
+        <button type="submit">Join</button>
+      </form>
+
+      <section id="room" class="card" hidden>
+        <h2 id="title"></h2>
+        <p class="meta">Surgeon: <span id="surgeon"></span> - <span id="conn">connecting...</span></p>
+        <div class="studio">
+          <div>
+            <div class="video-wrap">
+              <video id="remote" autoplay muted playsinline controls></video>
+              <div id="overlay" class="overlay">Connecting...</div>
+            </div>
+            <div class="toolbar">
+              <span class="badge">Viewers: <strong id="viewer-count">0</strong></span>
+              <span style="flex: 1"></span>
+              <button id="leave" class="secondary">Leave</button>
+            </div>
+          </div>
+          <aside id="chat" class="chat">
+            <h2>Chat</h2>
+            <ul class="chat-list"></ul>
+            <form><input placeholder="Ask the surgeon a question" /><button type="submit">Send</button></form>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/watch.ts"></script>
+  </body>
+</html>

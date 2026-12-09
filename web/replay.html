@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ORLive - Replay</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">OR<span>Live</span></div>
+      <div class="meta">Replay</div>
+      <div class="spacer"></div>
+      <a href="/index.html">Back</a>
+    </header>
+    <main>
+      <section class="card">
+        <h2 id="title"></h2>
+        <p id="meta" class="meta"></p>
+        <div class="video-wrap"><video id="player" controls playsinline></video></div>
+      </section>
+    </main>
+    <script type="module" src="/src/replay.ts"></script>
+  </body>
+</html>

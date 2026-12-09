@@ -1,0 +1,8 @@
+node_modules/
+dist/
+data/
+recordings/*
+!recordings/.gitkeep
+.env
+*.log
+.claude/launch.json

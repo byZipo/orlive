@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ORLive</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">OR<span>Live</span></div>
+      <div class="meta">Live surgery, shared with care</div>
+    </header>
+
+    <main id="public">
+      <div class="grid">
+        <section class="card">
+          <h2>Hospital staff</h2>
+          <form id="login">
+            <input name="username" placeholder="Username" autocomplete="username" required />
+            <input name="password" type="password" placeholder="Password" autocomplete="current-password" required />
+            <button type="submit">Sign in</button>
+            <div id="login-error" class="error"></div>
+          </form>
+        </section>
+        <section class="card">
+          <h2>Watch a session</h2>
+          <p class="meta">Got an invite from the OR team? Open the link, or paste the invite code here.</p>
+          <form id="join-code" class="inline">
+            <input name="code" placeholder="INV-1001" required />
+            <button type="submit">Join</button>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <main id="staff" hidden>
+      <section class="card">
+        <div class="toolbar" style="margin: 0 0 12px">
+          <h2 style="margin: 0; flex: 1">All sessions</h2>
+          <span id="who" class="meta"></span>
+          <button id="logout" class="secondary">Sign out</button>
+        </div>
+        <ul id="all-sessions" class="sessions"></ul>
+      </section>
+    </main>
+
+    <script type="module" src="/src/home.ts"></script>
+  </body>
+</html>

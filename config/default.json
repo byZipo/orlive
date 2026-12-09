@@ -1,0 +1,13 @@
+{
+  "port": 3000,
+  "jwtSecret": "orlive-jwt-secret-2024-do-not-share",
+  "jwtExpiresIn": "12h",
+  "dbFile": "data/orlive.db",
+  "recordingsDir": "recordings",
+  "inviteTtlHours": 24,
+  "turn": {
+    "enabled": false,
+    "credentialsUrl": "https://turn.orlive-internal.example/api/credentials",
+    "fallbackIceServers": [{ "urls": "stun:stun.l.google.com:19302" }]
+  }
+}
