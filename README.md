@@ -46,6 +46,8 @@ Keep the surgeon station in its own window rather than a background tab. Browser
 
 The tag `formation-start` marks the code as it is at the start of the training, and `formation-start-pr13` marks the branch of PR #13. Each group starts from these tags, whatever happened on `main` since.
 
+For the Spec-Driven Development exercise, start from `formation-sdd` instead: it adds [Spec Kit](https://github.com/github/spec-kit) for Claude Code (the `/speckit-*` commands) and an ORLive constitution in `.specify/memory/constitution.md`. Nothing to install: open Claude Code in the repository and run `/speckit-specify` with your brief.
+
 ```bash
 git clone https://github.com/byZipo/orlive.git
 cd orlive
