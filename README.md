@@ -42,6 +42,18 @@ The database is created at first start in `data/orlive.db`. Recordings go to `re
 
 Keep the surgeon station in its own window rather than a background tab. Browsers slow down hidden tabs, and the video drops to about one frame per second.
 
+## Start from a clean state
+
+The tag `formation-start` marks the code as it is at the start of the training, and `formation-start-pr13` marks the branch of PR #13. Each group starts from these tags, whatever happened on `main` since.
+
+```bash
+git clone https://github.com/byZipo/orlive.git
+cd orlive
+git switch -c my-group formation-start
+```
+
+To start over in a clone you already have: `git fetch --tags`, then `git switch -c my-group-2 formation-start`.
+
 ## Scripts
 
 | Script | What it does |
