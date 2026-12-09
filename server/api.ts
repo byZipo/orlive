@@ -119,6 +119,22 @@ api.post(
   },
 );
 
+api.post("/sessions/:id/share", requireAuth("surgeon", "moderator"), (req, res) => {
+  const row = db.prepare(`${SESSION_SELECT} WHERE s.id = ?`).get(Number(req.params.id)) as unknown as
+    | SessionRow
+    | undefined;
+  if (!row || !row.recording_file) return res.status(404).json({ error: "No recording to share" });
+  const token = Buffer.from(`${row.id}:${row.patient_name}`).toString("base64url");
+  res.json({ url: `/replay.html?share=${token}&patient=${encodeURIComponent(row.patient_name)}` });
+});
+
+api.get("/shared/:token", (req, res) => {
+  const [id] = Buffer.from(req.params.token, "base64url").toString("utf8").split(":");
+  const row = db.prepare(`${SESSION_SELECT} WHERE s.id = ?`).get(Number(id)) as unknown as SessionRow | undefined;
+  if (!row || !row.recording_file) return res.status(404).json({ error: "Replay not found" });
+  res.json(toSessionDto(row, "moderator"));
+});
+
 api.post("/sessions/:id/invites", requireAuth("surgeon", "moderator"), (req, res) => {
   const sessionId = Number(req.params.id);
   const exists = db.prepare("SELECT id FROM sessions WHERE id = ?").get(sessionId);
